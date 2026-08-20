@@ -1,6 +1,6 @@
 <?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; ?>
 <script>
-const live2d_path = "https://cdn.jsdmirror.com/gh/stevenjoezhang/live2d-widget@latest/";
+const live2d_path = "https://fastly.jsdelivr.net/npm/live2d-widgets@latest/";
 //const live2d_path = "/live2d-widget/";
 // 封装异步加载资源的方法
 function loadExternalResource(url, type) {
