@@ -163,7 +163,7 @@
       },
       isPhotoFigcaption: <?php echo ($this->options->PhotoFigcaption === 'on') ? 'true' : 'false'; ?>,
       islazyload: !0,
-      isAnchor: !0,
+      isAnchor: <?php echo ($this->options->AnchorAutoUpdate === 'off') ? 'false' : 'true'; ?>,
       percent: {
         toc: !0,
         rightside: !0

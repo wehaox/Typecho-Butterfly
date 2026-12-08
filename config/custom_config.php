@@ -549,6 +549,18 @@ function themeConfig($form)
     );
     $form->addInput($CodeBlockHeightLimit);
 
+    $AnchorAutoUpdate = new Typecho_Widget_Helper_Form_Element_Select(
+        'AnchorAutoUpdate',
+        array(
+            'on' => '开启（默认）',
+            'off' => '关闭',
+        ),
+        'on',
+        '是否开启文章标题锚点自动更新',
+        '介绍：滚动阅读文章时自动更新浏览器地址栏的标题锚点（#hash），关闭后保持地址栏不变'
+    );
+    $form->addInput($AnchorAutoUpdate->multiMode());
+
     $showFramework = new Typecho_Widget_Helper_Form_Element_Select(
         'showFramework',
         array(
