@@ -428,6 +428,70 @@ function themeConfig($form)
     );
     $form->addInput($ExternalLinkConfirm->multiMode());
 
+    $EnableMermaid = new Typecho_Widget_Helper_Form_Element_Select(
+        'EnableMermaid',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启 Mermaid 图表渲染',
+        '介绍：开启后可在文章中使用 ```mermaid 代码块渲染流程图、时序图、甘特图等（按需加载，支持亮暗模式切换与 PJAX）'
+    );
+    $form->addInput($EnableMermaid->multiMode());
+
+    $MermaidLightTheme = new Typecho_Widget_Helper_Form_Element_Select(
+        'MermaidLightTheme',
+        array(
+            'default' => 'default（默认）',
+            'forest' => 'forest',
+            'neutral' => 'neutral',
+            'base' => 'base',
+        ),
+        'default',
+        'Mermaid 亮色模式主题',
+        '介绍：浅色模式下 Mermaid 图表的配色主题'
+    );
+    $form->addInput($MermaidLightTheme->multiMode());
+
+    $MermaidDarkTheme = new Typecho_Widget_Helper_Form_Element_Select(
+        'MermaidDarkTheme',
+        array(
+            'dark' => 'dark（默认）',
+            'neutral' => 'neutral',
+            'forest' => 'forest',
+            'default' => 'default',
+        ),
+        'dark',
+        'Mermaid 暗黑模式主题',
+        '介绍：深色模式下 Mermaid 图表的配色主题'
+    );
+    $form->addInput($MermaidDarkTheme->multiMode());
+
+    $MermaidOpenInNewTab = new Typecho_Widget_Helper_Form_Element_Select(
+        'MermaidOpenInNewTab',
+        array(
+            'on' => '开启（默认）',
+            'off' => '关闭',
+        ),
+        'on',
+        'Mermaid 新标签页打开大图',
+        '介绍：在图表右上角显示按钮，点击可在新标签页查看大图或保存 SVG'
+    );
+    $form->addInput($MermaidOpenInNewTab->multiMode());
+
+    $MermaidZoomPan = new Typecho_Widget_Helper_Form_Element_Select(
+        'MermaidZoomPan',
+        array(
+            'on' => '开启（默认）',
+            'off' => '关闭',
+        ),
+        'on',
+        'Mermaid 图表缩放与拖拽',
+        '介绍：支持鼠标滚轮缩放、按住拖拽平移以及双击复位'
+    );
+    $form->addInput($MermaidZoomPan->multiMode());
+
     $showFramework = new Typecho_Widget_Helper_Form_Element_Select(
         'showFramework',
         array(

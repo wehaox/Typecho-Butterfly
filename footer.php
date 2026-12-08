@@ -343,6 +343,9 @@
   </script>
 <?php endif ?>
 <!--pjax end-->
+<?php if ($this->options->EnableMermaid === 'on'): ?>
+  <?php $this->need('includes/mermaid.php'); ?>
+<?php endif ?>
 </body>
 
 </html>
