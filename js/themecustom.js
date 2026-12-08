@@ -6,6 +6,7 @@
         { id: 'reward', title: '打赏功能', desc: '控制全局打赏展示与打赏二维码信息。', selector: '#reward' },
         { id: 'aside', title: '侧边栏显示设置', desc: '配置首页和文章页侧边栏模块的显示与排序范围。', selector: '#aside' },
         { id: 'beautifyBlock', title: '美化选项', desc: '控制顶图、代码块、提示弹窗、侧栏时钟等视觉增强项。', selector: '#beautifyBlock' },
+        { id: 'contentEnhance', title: '内容与阅读增强', desc: '管理 Mermaid、Chart.js、ABCJS 渲染、图片底部说明、正文两端对齐、代码块高度限制与标题锚点开关。', selector: '#contentEnhance' },
         { id: 'ShowLive2D', title: 'Live2D 设置', desc: '管理 Live2D 展示、弹窗位置、鼠标特效与首页副标题等功能。', selector: '#ShowLive2D' },
         { id: 'otherCustom', title: '其他自定义内容', desc: '包括导航栏链接、认证用户、自定义 CSS / JS / Head / Footer 等。', selector: '#otherCustom' },
         { id: 'CustomColor', title: '自定义颜色', desc: '管理主题色、暗色模式与实验性自定义色板。', selector: '#CustomColor' },

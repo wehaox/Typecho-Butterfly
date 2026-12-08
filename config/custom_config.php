@@ -253,6 +253,7 @@ function themeConfig($form)
                         <a href='#reward'>打赏功能</a>
                         <a href='#aside'>侧边栏显示设置</a>
                         <a href='#beautifyBlock'>美化选项</a>
+                        <a href='#contentEnhance'>内容与阅读增强</a>
                         <a href='#ShowLive2D'>Live2D和界面交互</a>
                         <a href='#otherCustom'>其他自定义内容</a>
                         <a href='#CustomColor'>自定义颜色</a>
@@ -792,6 +793,140 @@ function themeConfig($form)
     $gaud_map_key = new Typecho_Widget_Helper_Form_Element_Text('gaud_map_key', NULL, null, _t('时钟高德地图web服务key'), _t('侧栏显示时钟用到的key，同上'));
     $form->addInput($qweather_key);
     $form->addInput($gaud_map_key);
+
+    $EnableMermaid = new Typecho_Widget_Helper_Form_Element_Select(
+        'EnableMermaid',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启 Mermaid 图表渲染',
+        '介绍：开启后可在文章中使用 ```mermaid 代码块渲染流程图、时序图、甘特图等（按需加载，支持亮暗模式切换与 PJAX）'
+    );
+    $EnableMermaid->setAttribute('id', 'contentEnhance');
+    $form->addInput($EnableMermaid->multiMode());
+
+    $MermaidLightTheme = new Typecho_Widget_Helper_Form_Element_Select(
+        'MermaidLightTheme',
+        array(
+            'default' => 'default（默认）',
+            'forest' => 'forest',
+            'neutral' => 'neutral',
+            'base' => 'base',
+        ),
+        'default',
+        'Mermaid 亮色模式主题',
+        '介绍：浅色模式下 Mermaid 图表的配色主题'
+    );
+    $form->addInput($MermaidLightTheme->multiMode());
+
+    $MermaidDarkTheme = new Typecho_Widget_Helper_Form_Element_Select(
+        'MermaidDarkTheme',
+        array(
+            'dark' => 'dark（默认）',
+            'neutral' => 'neutral',
+            'forest' => 'forest',
+            'default' => 'default',
+        ),
+        'dark',
+        'Mermaid 暗黑模式主题',
+        '介绍：深色模式下 Mermaid 图表的配色主题'
+    );
+    $form->addInput($MermaidDarkTheme->multiMode());
+
+    $MermaidOpenInNewTab = new Typecho_Widget_Helper_Form_Element_Select(
+        'MermaidOpenInNewTab',
+        array(
+            'on' => '开启（默认）',
+            'off' => '关闭',
+        ),
+        'on',
+        'Mermaid 新标签页打开大图',
+        '介绍：在图表右上角显示按钮，点击可在新标签页查看大图或保存 SVG'
+    );
+    $form->addInput($MermaidOpenInNewTab->multiMode());
+
+    $MermaidZoomPan = new Typecho_Widget_Helper_Form_Element_Select(
+        'MermaidZoomPan',
+        array(
+            'on' => '开启（默认）',
+            'off' => '关闭',
+        ),
+        'on',
+        'Mermaid 图表缩放与拖拽',
+        '介绍：支持鼠标滚轮缩放、按住拖拽平移以及双击复位'
+    );
+    $form->addInput($MermaidZoomPan->multiMode());
+
+    $EnableChartJs = new Typecho_Widget_Helper_Form_Element_Select(
+        'EnableChartJs',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启 Chart.js 数据图表渲染',
+        '介绍：开启后可在文章中使用 ```chart 或 ```chartjs 代码块（JSON 格式）渲染交互式图表（按需加载，支持亮暗模式与 PJAX）'
+    );
+    $form->addInput($EnableChartJs->multiMode());
+
+    $EnableAbcjs = new Typecho_Widget_Helper_Form_Element_Select(
+        'EnableAbcjs',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启 ABCJS 五线谱渲染',
+        '介绍：开启后可在文章中使用 ```abc 代码块渲染五线谱乐谱（按需加载，支持 PJAX）'
+    );
+    $form->addInput($EnableAbcjs->multiMode());
+
+    $PhotoFigcaption = new Typecho_Widget_Helper_Form_Element_Select(
+        'PhotoFigcaption',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启图片底部说明文字',
+        '介绍：开启后自动将文章图片的 alt / title 描述显示在图片底部'
+    );
+    $form->addInput($PhotoFigcaption->multiMode());
+
+    $TextAlignJustify = new Typecho_Widget_Helper_Form_Element_Select(
+        'TextAlignJustify',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启文章正文两端对齐',
+        '介绍：开启后文章正文区域使用 text-align: justify 两端对齐排版'
+    );
+    $form->addInput($TextAlignJustify->multiMode());
+
+    $CodeBlockHeightLimit = new Typecho_Widget_Helper_Form_Element_Text(
+        'CodeBlockHeightLimit',
+        NULL,
+        '200',
+        '代码块最大高度限制（px）',
+        '介绍：超过该高度的代码块会自动折叠并显示展开按钮，填 0 表示不限制高度（默认 200）'
+    );
+    $form->addInput($CodeBlockHeightLimit);
+
+    $AnchorAutoUpdate = new Typecho_Widget_Helper_Form_Element_Select(
+        'AnchorAutoUpdate',
+        array(
+            'on' => '开启（默认）',
+            'off' => '关闭',
+        ),
+        'on',
+        '是否开启文章标题锚点自动更新',
+        '介绍：滚动阅读文章时自动更新浏览器地址栏的标题锚点（#hash），关闭后保持地址栏不变'
+    );
+    $form->addInput($AnchorAutoUpdate->multiMode());
 
     $ShowLive2D = new Typecho_Widget_Helper_Form_Element_Select(
         'ShowLive2D',

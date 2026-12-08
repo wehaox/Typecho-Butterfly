@@ -343,6 +343,15 @@
   </script>
 <?php endif ?>
 <!--pjax end-->
+<?php if ($this->options->EnableMermaid === 'on'): ?>
+  <?php $this->need('includes/mermaid.php'); ?>
+<?php endif ?>
+<?php if ($this->options->EnableChartJs === 'on'): ?>
+  <?php $this->need('includes/chartjs.php'); ?>
+<?php endif ?>
+<?php if ($this->options->EnableAbcjs === 'on'): ?>
+  <?php $this->need('includes/abcjs.php'); ?>
+<?php endif ?>
 </body>
 
 </html>
