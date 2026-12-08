@@ -153,7 +153,7 @@
           css: "https://<?php $this->options->jsdelivrLink() ?>/npm/flickr-justified-gallery@2.1.2/dist/fjGallery.min.css"
         }
       },
-      isPhotoFigcaption: !1,
+      isPhotoFigcaption: <?php echo ($this->options->PhotoFigcaption === 'on') ? 'true' : 'false'; ?>,
       islazyload: !0,
       isAnchor: !0,
       percent: {
@@ -463,6 +463,9 @@
       }
     </style>
   <?php endif ?>
+  <?php if ($this->options->TextAlignJustify === 'on'): ?>
+    <style>#article-container { text-align: justify; }</style>
+  <?php endif; ?>
 </head>
 
 <body>

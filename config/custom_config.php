@@ -492,6 +492,30 @@ function themeConfig($form)
     );
     $form->addInput($MermaidZoomPan->multiMode());
 
+    $PhotoFigcaption = new Typecho_Widget_Helper_Form_Element_Select(
+        'PhotoFigcaption',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启图片底部说明文字',
+        '介绍：开启后自动将文章图片的 alt / title 描述显示在图片底部'
+    );
+    $form->addInput($PhotoFigcaption->multiMode());
+
+    $TextAlignJustify = new Typecho_Widget_Helper_Form_Element_Select(
+        'TextAlignJustify',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启文章正文两端对齐',
+        '介绍：开启后文章正文区域使用 text-align: justify 两端对齐排版'
+    );
+    $form->addInput($TextAlignJustify->multiMode());
+
     $showFramework = new Typecho_Widget_Helper_Form_Element_Select(
         'showFramework',
         array(
