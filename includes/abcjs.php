@@ -14,8 +14,8 @@ $abcScriptUrl = 'https://' . $abcCdnHost . '/npm/abcjs@6/dist/abcjs-basic-min.js
     max-width: 100%;
     height: auto;
   }
-  [data-theme="dark"] .abcjs-wrap svg {
-    filter: invert(0.88);
+  [data-theme="dark"] .abcjs-wrap {
+    color: rgba(255, 255, 255, 0.85);
   }
 </style>
 <script>
