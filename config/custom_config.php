@@ -516,6 +516,15 @@ function themeConfig($form)
     );
     $form->addInput($TextAlignJustify->multiMode());
 
+    $CodeBlockHeightLimit = new Typecho_Widget_Helper_Form_Element_Text(
+        'CodeBlockHeightLimit',
+        NULL,
+        '200',
+        '代码块最大高度限制（px）',
+        '介绍：超过该高度的代码块会自动折叠并显示展开按钮，填 0 表示不限制高度（默认 200）'
+    );
+    $form->addInput($CodeBlockHeightLimit);
+
     $showFramework = new Typecho_Widget_Helper_Form_Element_Select(
         'showFramework',
         array(

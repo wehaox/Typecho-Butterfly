@@ -117,7 +117,15 @@
         plugin: "highlighjs",
         highlightCopy: !0,
         highlightLang: !0,
-        highlightHeightLimit: 400
+        highlightHeightLimit: <?php
+          if ($this->options->CodeBlockHeightLimit === null) {
+            echo 200;
+          } elseif (is_numeric($this->options->CodeBlockHeightLimit) && intval($this->options->CodeBlockHeightLimit) > 0) {
+            echo intval($this->options->CodeBlockHeightLimit);
+          } else {
+            echo 'false';
+          }
+        ?>
       },
       copy: {
         success: "复制成功",
@@ -465,6 +473,14 @@
   <?php endif ?>
   <?php if ($this->options->TextAlignJustify === 'on'): ?>
     <style>#article-container { text-align: justify; }</style>
+  <?php endif; ?>
+  <?php
+    $codeHeightLimit = ($this->options->CodeBlockHeightLimit === null)
+      ? 200
+      : (is_numeric($this->options->CodeBlockHeightLimit) ? intval($this->options->CodeBlockHeightLimit) : 0);
+    if ($codeHeightLimit > 0):
+  ?>
+    <style>#article-container .code-expand-btn:not(.expand-done)~table, #article-container .code-expand-btn:not(.expand-done)~pre { height: <?php echo $codeHeightLimit; ?>px; }</style>
   <?php endif; ?>
 </head>
 
