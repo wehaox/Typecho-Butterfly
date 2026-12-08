@@ -492,6 +492,30 @@ function themeConfig($form)
     );
     $form->addInput($MermaidZoomPan->multiMode());
 
+    $EnableChartJs = new Typecho_Widget_Helper_Form_Element_Select(
+        'EnableChartJs',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启 Chart.js 数据图表渲染',
+        '介绍：开启后可在文章中使用 ```chart 或 ```chartjs 代码块（JSON 格式）渲染交互式图表（按需加载，支持亮暗模式与 PJAX）'
+    );
+    $form->addInput($EnableChartJs->multiMode());
+
+    $EnableAbcjs = new Typecho_Widget_Helper_Form_Element_Select(
+        'EnableAbcjs',
+        array(
+            'off' => '关闭（默认）',
+            'on' => '开启',
+        ),
+        'off',
+        '是否开启 ABCJS 五线谱渲染',
+        '介绍：开启后可在文章中使用 ```abc 代码块渲染五线谱乐谱（按需加载，支持 PJAX）'
+    );
+    $form->addInput($EnableAbcjs->multiMode());
+
     $PhotoFigcaption = new Typecho_Widget_Helper_Form_Element_Select(
         'PhotoFigcaption',
         array(
